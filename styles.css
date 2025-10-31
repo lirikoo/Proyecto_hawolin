@@ -1,0 +1,1243 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --blood-red: #8b0000;
+    --dark-blood: #330000;
+    --fresh-blood: #ff0000;
+    --rotten-flesh: #8b7355;
+    --demon-eyes: #ff4500;
+    --soul-fire: #00ffff;
+    --void-black: #000000;
+    --cursed-purple: #4b0082;
+}
+
+body {
+    background: var(--void-black);
+    color: var(--fresh-blood);
+    font-family: 'Creepster', cursive;
+    overflow-x: hidden;
+    min-height: 100vh;
+    cursor: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><text x="0" y="28" font-size="28">💀</text></svg>'), auto;
+}
+
+#blood-drips {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        linear-gradient(90deg, transparent 98%, var(--fresh-blood) 100%) 0 0,
+        linear-gradient(180deg, transparent 98%, var(--fresh-blood) 100%) 0 0;
+    background-size: 50px 50px;
+    opacity: 0.3;
+    pointer-events: none;
+    z-index: 1000;
+    animation: bloodDrip 5s linear infinite;
+}
+
+#floating-eyes {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+}
+
+#screaming-faces {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><text x="10" y="50" font-size="40" fill="%23ff0000" opacity="0.1">😱</text></svg>');
+    pointer-events: none;
+    z-index: 998;
+    animation: faceFloat 20s linear infinite;
+}
+
+#shadow-creatures {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 997;
+}
+
+.shadow-entities {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 30%, transparent 10%, rgba(0,0,0,0.9) 70%);
+    pointer-events: none;
+    z-index: 996;
+}
+
+.demonic-whispers {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"><text x="20" y="100" font-family="Arial" font-size="16" fill="%2300ffff" opacity="0.05">TE VIGILO</text></svg>');
+    pointer-events: none;
+    z-index: 995;
+    animation: whisperMove 30s linear infinite;
+}
+
+.hell-gate {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100vw;
+    height: 100vh;
+    background: radial-gradient(circle, transparent 40%, var(--demon-eyes) 100%);
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 994;
+    animation: hellPulse 10s ease-in-out infinite;
+}
+
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent 50%, rgba(139, 0, 0, 0.1) 50%);
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 993;
+    animation: scanline 2s linear infinite;
+}
+
+.film-grain {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="3" stitchTiles="stitch"/></filter><rect width="400" height="400" filter="url(%23noise)" opacity="0.2"/></svg>');
+    pointer-events: none;
+    z-index: 992;
+}
+
+.vignette {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at center, transparent 0%, rgba(0, 0, 0, 0.9) 100%);
+    pointer-events: none;
+    z-index: 991;
+}
+
+.glitch-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, transparent 49%, var(--fresh-blood) 50%, transparent 51%);
+    background-size: 10px 10px;
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 990;
+    animation: glitchShift 0.1s infinite;
+}
+
+.blood-splatter {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, var(--fresh-blood) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, var(--dark-blood) 0%, transparent 50%);
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 989;
+}
+
+@keyframes bloodDrip {
+    0% { background-position: 0 0; }
+    100% { background-position: 0 50px; }
+}
+
+@keyframes faceFloat {
+    0% { transform: translateX(-100px); }
+    100% { transform: translateX(100vw); }
+}
+
+@keyframes whisperMove {
+    0% { background-position: 0 0; }
+    100% { background-position: 200px 200px; }
+}
+
+@keyframes hellPulse {
+    0%, 100% { opacity: 0.05; transform: translate(-50%, -50%) scale(1); }
+    50% { opacity: 0.1; transform: translate(-50%, -50%) scale(1.1); }
+}
+
+@keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100%); }
+}
+
+@keyframes glitchShift {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(2px); }
+}
+
+#login-page {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at center, var(--dark-blood) 0%, var(--void-black) 70%);
+}
+
+.sacrificial-altar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.blood-river {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--fresh-blood);
+    animation: bloodFlow 3s linear infinite;
+    box-shadow: 0 0 20px var(--fresh-blood);
+}
+
+.floating-skulls {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.skull {
+    position: absolute;
+    font-size: 2rem;
+    animation: skullFloat 10s linear infinite;
+    text-shadow: 0 0 10px var(--fresh-blood);
+}
+
+.s1 { top: 20%; left: 10%; animation-delay: 0s; }
+.s2 { top: 70%; left: 80%; animation-delay: 3s; }
+.s3 { top: 40%; left: 90%; animation-delay: 6s; }
+
+.ritual-candles {
+    position: absolute;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 100px;
+}
+
+.candle {
+    width: 20px;
+    height: 60px;
+    background: linear-gradient(to bottom, #8b7355, #fff);
+    border-radius: 10px 10px 0 0;
+    position: relative;
+    animation: candleFlicker 2s ease-in-out infinite;
+}
+
+.candle::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 30px;
+    height: 20px;
+    background: radial-gradient(ellipse, #ff4500, #ff0000, transparent 70%);
+    border-radius: 50%;
+    animation: fireFlicker 1s ease-in-out infinite;
+}
+
+@keyframes bloodFlow {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(100%); }
+}
+
+@keyframes skullFloat {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    25% { transform: translate(100px, 50px) rotate(90deg); }
+    50% { transform: translate(50px, 100px) rotate(180deg); }
+    75% { transform: translate(-50px, 50px) rotate(270deg); }
+    100% { transform: translate(0, 0) rotate(360deg); }
+}
+
+@keyframes candleFlicker {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+@keyframes fireFlicker {
+    0%, 100% { transform: translateX(-50%) scale(1); opacity: 1; }
+    50% { transform: translateX(-50%) scale(1.1); opacity: 0.8; }
+}
+
+.login-container {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    background: rgba(51, 0, 0, 0.9);
+    backdrop-filter: blur(10px);
+    border: 3px solid var(--fresh-blood);
+    border-radius: 20px;
+    padding: 50px;
+    box-shadow: 
+        0 0 100px var(--fresh-blood),
+        inset 0 0 50px rgba(255, 0, 0, 0.3);
+}
+
+.demonic-title {
+    margin-bottom: 50px;
+}
+
+.title-possession {
+    position: relative;
+    display: inline-block;
+}
+
+.blood-title {
+    font-size: 5rem;
+    color: transparent;
+    background: linear-gradient(45deg, var(--fresh-blood), var(--dark-blood));
+    -webkit-background-clip: text;
+    background-clip: text;
+    text-shadow: 
+        0 0 20px var(--fresh-blood),
+        0 0 40px var(--fresh-blood);
+    animation: bloodPulse 2s infinite;
+    position: relative;
+    z-index: 2;
+}
+
+.title-blood {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    font-size: 5rem;
+    color: var(--dark-blood);
+    opacity: 0.8;
+    z-index: 1;
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    color: var(--soul-fire);
+    margin-top: 20px;
+    text-shadow: 0 0 10px var(--soul-fire);
+    animation: subtitleFlicker 3s infinite;
+}
+
+@keyframes bloodPulse {
+    0%, 100% { 
+        text-shadow: 
+            0 0 20px var(--fresh-blood),
+            0 0 40px var(--fresh-blood),
+            0 0 60px var(--fresh-blood);
+    }
+    50% { 
+        text-shadow: 
+            0 0 10px var(--fresh-blood),
+            0 0 20px var(--fresh-blood),
+            0 0 30px var(--fresh-blood);
+    }
+}
+
+@keyframes subtitleFlicker {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 10px var(--soul-fire);
+    }
+    20%, 24%, 55% {
+        opacity: 0.5;
+        text-shadow: none;
+    }
+}
+
+.sacrificial-form {
+    margin: 40px 0;
+}
+
+.input-ritual {
+    position: relative;
+    margin: 30px 0;
+}
+
+.blood-label {
+    display: block;
+    font-size: 1.3rem;
+    color: var(--soul-fire);
+    margin-bottom: 15px;
+    text-shadow: 0 0 5px var(--soul-fire);
+}
+
+.blood-input {
+    width: 400px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid var(--fresh-blood);
+    border-radius: 10px;
+    color: var(--soul-fire);
+    font-family: 'Creepster', cursive;
+    font-size: 1.3rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.blood-input:focus {
+    outline: none;
+    border-color: var(--soul-fire);
+    box-shadow: 
+        0 0 30px var(--soul-fire),
+        inset 0 0 30px rgba(0, 255, 255, 0.2);
+}
+
+.blood-drip {
+    position: absolute;
+    bottom: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 0;
+    background: var(--fresh-blood);
+    transition: height 0.3s ease;
+}
+
+.blood-input:focus + .blood-drip {
+    height: 20px;
+    animation: bloodDripAnimation 1s infinite;
+}
+
+@keyframes bloodDripAnimation {
+    0%, 100% { transform: translateX(-50%) scaleY(1); }
+    50% { transform: translateX(-50%) scaleY(1.2); }
+}
+
+.sacrifice-button {
+    position: relative;
+    background: linear-gradient(45deg, var(--dark-blood), var(--fresh-blood));
+    border: none;
+    padding: 20px 50px;
+    border-radius: 30px;
+    color: white;
+    font-family: 'Creepster', cursive;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    margin-top: 30px;
+}
+
+.sacrifice-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 
+        0 0 50px var(--fresh-blood),
+        0 0 100px var(--dark-blood);
+}
+
+.blood-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, var(--soul-fire), var(--demon-eyes));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 30px;
+}
+
+.sacrifice-button:hover .blood-glow {
+    opacity: 0.4;
+}
+
+.soul-spark {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background: var(--soul-fire);
+    border-radius: 50%;
+    opacity: 0;
+    animation: soulSpark 1s ease-in-out;
+}
+
+.ouija-board {
+    margin-top: 40px;
+    text-align: left;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid var(--soul-fire);
+    border-radius: 15px;
+    padding: 30px;
+    font-family: 'Courier New', monospace;
+    color: var(--soul-fire);
+    text-shadow: 0 0 5px var(--soul-fire);
+}
+
+.ouija-line {
+    margin: 10px 0;
+    animation: ouijaType 3s steps(50) 1s both;
+}
+
+.blink {
+    animation: blink 1s infinite;
+}
+
+@keyframes ouijaType {
+    from { width: 0; }
+    to { width: 100%; }
+}
+
+@keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+}
+
+.tormented-souls {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.soul {
+    position: absolute;
+    font-size: 3rem;
+    opacity: 0.8;
+    animation: soulTorment 15s infinite linear;
+    text-shadow: 0 0 20px currentColor;
+}
+
+.soul1 { color: var(--fresh-blood); top: 15%; left: 5%; animation-delay: 0s; }
+.soul2 { color: var(--soul-fire); top: 75%; left: 85%; animation-delay: 3s; }
+.soul3 { color: var(--demon-eyes); top: 85%; left: 15%; animation-delay: 6s; }
+.soul4 { color: var(--cursed-purple); top: 25%; left: 95%; animation-delay: 9s; }
+.soul5 { color: var(--rotten-flesh); top: 50%; left: 80%; animation-delay: 12s; }
+
+@keyframes soulTorment {
+    0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+    25% { transform: translate(150px, 80px) rotate(90deg) scale(1.3); }
+    50% { transform: translate(80px, 150px) rotate(180deg) scale(1); }
+    75% { transform: translate(-80px, 80px) rotate(270deg) scale(0.7); }
+    100% { transform: translate(0, 0) rotate(360deg) scale(1); }
+}
+
+.warning-message {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--fresh-blood);
+    padding: 15px 30px;
+    border-radius: 10px;
+    animation: warningPulse 2s infinite;
+}
+
+.warning-text {
+    color: white;
+    font-size: 1.2rem;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+@keyframes warningPulse {
+    0%, 100% { 
+        box-shadow: 0 0 20px var(--fresh-blood);
+        transform: translateX(-50%) scale(1);
+    }
+    50% { 
+        box-shadow: 0 0 40px var(--fresh-blood);
+        transform: translateX(-50%) scale(1.05);
+    }
+}
+
+#main-page {
+    display: none;
+    min-height: 100vh;
+}
+
+.hell-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    background: rgba(51, 0, 0, 0.95);
+    backdrop-filter: blur(15px);
+    border-bottom: 3px solid var(--fresh-blood);
+    z-index: 1000;
+    padding: 20px 0;
+    box-shadow: 0 5px 30px rgba(139, 0, 0, 0.5);
+}
+
+.header-possession {
+    text-align: center;
+    margin-bottom: 25px;
+    position: relative;
+}
+
+.main-title {
+    font-size: 3.5rem;
+    color: transparent;
+    background: linear-gradient(45deg, var(--fresh-blood), var(--soul-fire));
+    -webkit-background-clip: text;
+    background-clip: text;
+    text-shadow: 
+        0 0 30px var(--fresh-blood),
+        0 0 60px var(--fresh-blood);
+    animation: bloodPulse 3s infinite;
+}
+
+.header-blood {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, var(--fresh-blood) 0%, transparent 70%);
+    opacity: 0.1;
+    animation: bloodWave 5s ease-in-out infinite;
+}
+
+@keyframes bloodWave {
+    0%, 100% { transform: scale(1); opacity: 0.1; }
+    50% { transform: scale(1.1); opacity: 0.2; }
+}
+
+.sacrificial-nav {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.nav-coven {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 15px;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.nav-skull {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid transparent;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.nav-skull:hover {
+    border-color: var(--fresh-blood);
+    transform: translateY(-5px);
+    box-shadow: 
+        0 0 40px var(--fresh-blood),
+        inset 0 0 40px rgba(255, 0, 0, 0.2);
+}
+
+.skull-icon {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 10px currentColor);
+    animation: skullBreathe 3s ease-in-out infinite;
+}
+
+.skull-text {
+    font-family: 'Creepster', cursive;
+    font-size: 1rem;
+    color: var(--soul-fire);
+    text-shadow: 0 0 5px var(--soul-fire);
+}
+
+.blood-pool {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, var(--fresh-blood), var(--dark-blood));
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    border-radius: 15px;
+    z-index: -1;
+}
+
+.nav-skull:hover .blood-pool {
+    opacity: 0.4;
+}
+
+@keyframes skullBreathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.fear-meter {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.meter-label {
+    font-family: 'Creepster', cursive;
+    color: var(--soul-fire);
+    margin-bottom: 10px;
+    text-shadow: 0 0 5px var(--soul-fire);
+}
+
+.meter-bar {
+    width: 300px;
+    height: 20px;
+    background: var(--dark-blood);
+    border: 2px solid var(--fresh-blood);
+    border-radius: 10px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+.fear-level {
+    height: 100%;
+    background: linear-gradient(90deg, var(--soul-fire), var(--fresh-blood));
+    width: 0%;
+    transition: width 0.5s ease;
+    animation: fearPulse 2s infinite;
+}
+
+.meter-reading {
+    font-family: 'Creepster', cursive;
+    color: var(--fresh-blood);
+    margin-top: 5px;
+    text-shadow: 0 0 5px var(--fresh-blood);
+}
+
+@keyframes fearPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+.main-content {
+    margin-top: 250px;
+    padding: 50px 20px;
+}
+
+.damnation-section {
+    text-align: center;
+    margin-bottom: 80px;
+    position: relative;
+}
+
+.possession-message {
+    position: relative;
+    display: inline-block;
+    padding: 40px 80px;
+    background: rgba(51, 0, 0, 0.8);
+    border: 3px solid var(--soul-fire);
+    border-radius: 25px;
+    box-shadow: 
+        0 0 80px var(--soul-fire),
+        inset 0 0 80px rgba(0, 255, 255, 0.2);
+}
+
+.message-blood {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle, var(--fresh-blood) 0%, transparent 70%);
+    opacity: 0.1;
+    border-radius: 25px;
+    animation: bloodSurge 4s ease-in-out infinite;
+}
+
+.welcome-title {
+    font-family: 'Creepster', cursive;
+    font-size: 3rem;
+    color: var(--soul-fire);
+    text-shadow: 0 0 15px var(--soul-fire);
+}
+
+.alias-possession {
+    color: var(--fresh-blood);
+    text-shadow: 0 0 15px var(--fresh-blood);
+    animation: possessionGlitch 1s infinite;
+}
+
+.welcome-subtitle {
+    font-family: 'Creepster', cursive;
+    color: var(--fresh-blood);
+    margin-top: 20px;
+    text-shadow: 0 0 10px var(--fresh-blood);
+    font-size: 1.5rem;
+}
+
+.heartbeat-animation {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 120%;
+    height: 120%;
+    border: 3px solid var(--fresh-blood);
+    border-radius: 30px;
+    animation: heartbeat 2s infinite;
+    pointer-events: none;
+}
+
+@keyframes bloodSurge {
+    0%, 100% { opacity: 0.1; transform: scale(1); }
+    50% { opacity: 0.2; transform: scale(1.1); }
+}
+
+@keyframes possessionGlitch {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-2px); }
+    75% { transform: translateX(2px); }
+}
+
+@keyframes heartbeat {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+    50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+}
+
+.content-section {
+    display: none;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.content-section.active {
+    display: block;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-title {
+    font-family: 'Creepster', cursive;
+    font-size: 3rem;
+    color: var(--soul-fire);
+    text-shadow: 0 0 15px var(--soul-fire);
+    margin-bottom: 20px;
+}
+
+.blood-underline {
+    width: 200px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--fresh-blood), var(--soul-fire));
+    margin: 0 auto;
+    border-radius: 2px;
+    animation: bloodFlow 2s linear infinite;
+}
+
+.nightmares-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 40px;
+}
+
+.nightmare-tomb {
+    perspective: 1000px;
+}
+
+.tomb-content {
+    position: relative;
+    background: rgba(0, 0, 0, 0.9);
+    border: 3px solid var(--fresh-blood);
+    border-radius: 20px;
+    padding: 40px;
+    transform-style: preserve-3d;
+    animation: tombFloat 8s ease-in-out infinite;
+    box-shadow: 
+        0 0 50px var(--fresh-blood),
+        inset 0 0 50px rgba(255, 0, 0, 0.3);
+}
+
+.tomb-glow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg, var(--fresh-blood), var(--soul-fire));
+    border-radius: 20px;
+    opacity: 0.2;
+    z-index: -1;
+    animation: tombPulse 5s infinite;
+}
+
+.nightmare-title {
+    font-family: 'Creepster', cursive;
+    color: var(--soul-fire);
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px var(--soul-fire);
+    font-size: 2rem;
+}
+
+.nightmare-preview {
+    color: var(--fresh-blood);
+    margin-bottom: 30px;
+    line-height: 1.8;
+    font-size: 1.2rem;
+}
+
+.tomb-btn {
+    background: linear-gradient(45deg, var(--dark-blood), var(--fresh-blood));
+    border: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    color: white;
+    font-family: 'Creepster', cursive;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.1rem;
+}
+
+.tomb-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px var(--fresh-blood);
+}
+
+@keyframes tombFloat {
+    0%, 100% { transform: translateY(0px) rotateX(0deg); }
+    50% { transform: translateY(-15px) rotateX(5deg); }
+}
+
+@keyframes tombPulse {
+    0%, 100% { opacity: 0.2; }
+    50% { opacity: 0.4; }
+}
+
+.demons-gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 40px;
+}
+
+.demon-cage {
+    background: rgba(0, 0, 0, 0.9);
+    border: 3px solid var(--demon-eyes);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    transition: all 0.3s ease;
+    animation: demonBreath 6s ease-in-out infinite;
+}
+
+.demon-cage:hover {
+    transform: translateY(-10px);
+    box-shadow: 
+        0 0 60px var(--demon-eyes),
+        inset 0 0 60px rgba(255, 69, 0, 0.3);
+}
+
+.demon-avatar {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 20px var(--demon-eyes));
+    animation: demonFloat 4s ease-in-out infinite;
+}
+
+.demon-cage h3 {
+    color: var(--demon-eyes);
+    margin-bottom: 15px;
+    text-shadow: 0 0 10px var(--demon-eyes);
+    font-size: 2rem;
+}
+
+.demon-cage p {
+    color: var(--soul-fire);
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.demon-power {
+    background: rgba(255, 69, 0, 0.3);
+    padding: 10px 20px;
+    border-radius: 20px;
+    color: white;
+    font-weight: bold;
+    border: 1px solid var(--demon-eyes);
+}
+
+@keyframes demonBreath {
+    0%, 100% { border-color: var(--demon-eyes); }
+    50% { border-color: var(--soul-fire); }
+}
+
+@keyframes demonFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.scream-radio {
+    text-align: center;
+}
+
+.radio-from-hell {
+    background: rgba(0, 0, 0, 0.9);
+    border: 3px solid var(--fresh-blood);
+    border-radius: 20px;
+    padding: 50px;
+    display: inline-block;
+    animation: radioScream 5s ease-in-out infinite;
+}
+
+.frequency-blood {
+    font-size: 2.5rem;
+    color: var(--soul-fire);
+    text-shadow: 0 0 20px var(--soul-fire);
+    margin-bottom: 30px;
+}
+
+.scream-control {
+    background: linear-gradient(45deg, var(--dark-blood), var(--fresh-blood));
+    border: none;
+    padding: 20px 40px;
+    border-radius: 25px;
+    color: white;
+    font-family: 'Creepster', cursive;
+    font-size: 1.3rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.scream-control:hover {
+    transform: scale(1.1);
+    box-shadow: 
+        0 0 50px var(--fresh-blood),
+        0 0 100px var(--soul-fire);
+}
+
+@keyframes radioScream {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+.dark-rituals {
+    text-align: center;
+}
+
+.ritual-circle {
+    background: rgba(0, 0, 0, 0.9);
+    border: 3px solid var(--cursed-purple);
+    border-radius: 50%;
+    width: 400px;
+    height: 400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 50px;
+    animation: ritualSpin 10s linear infinite;
+}
+
+.ritual-circle h3 {
+    color: var(--cursed-purple);
+    text-shadow: 0 0 15px var(--cursed-purple);
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+.ritual-circle p {
+    color: var(--soul-fire);
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.summon-btn {
+    background: linear-gradient(45deg, var(--cursed-purple), var(--soul-fire));
+    border: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    color: white;
+    font-family: 'Creepster', cursive;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.summon-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px var(--cursed-purple);
+}
+
+@keyframes ritualSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.torture-devices {
+    text-align: center;
+}
+
+.device-rack {
+    background: rgba(0, 0, 0, 0.9);
+    border: 3px solid var(--demon-eyes);
+    border-radius: 20px;
+    padding: 50px;
+    display: inline-block;
+}
+
+.device-rack h3 {
+    color: var(--demon-eyes);
+    text-shadow: 0 0 15px var(--demon-eyes);
+    margin-bottom: 30px;
+    font-size: 2.5rem;
+}
+
+.fear-controls {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.fear-btn {
+    background: linear-gradient(45deg, var(--dark-blood), var(--fresh-blood));
+    border: none;
+    padding: 15px 25px;
+    border-radius: 20px;
+    color: white;
+    font-family: 'Creepster', cursive;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.fear-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 30px var(--fresh-blood);
+}
+
+.hell-footer {
+    background: rgba(51, 0, 0, 0.95);
+    border-top: 3px solid var(--fresh-blood);
+    padding: 30px;
+    text-align: center;
+    margin-top: 100px;
+}
+
+.footer-blood p {
+    font-family: 'Creepster', cursive;
+    color: var(--soul-fire);
+    text-shadow: 0 0 10px var(--soul-fire);
+    font-size: 1.2rem;
+}
+
+.emergency-exit {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 1001;
+}
+
+.escape-btn {
+    background: linear-gradient(45deg, #ff0000, #8b0000);
+    border: 2px solid #fff;
+    padding: 15px 25px;
+    border-radius: 25px;
+    color: white;
+    font-family: 'Creepster', cursive;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    animation: escapePulse 2s infinite;
+}
+
+.escape-btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 30px #ff0000;
+}
+
+@keyframes escapePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@media (max-width: 768px) {
+    .nav-coven {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+    }
+    
+    .blood-title {
+        font-size: 3rem;
+    }
+    
+    .main-title {
+        font-size: 2rem;
+    }
+    
+    .blood-input {
+        width: 300px;
+    }
+    
+    .ritual-circle {
+        width: 300px;
+        height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-coven {
+        grid-template-columns: 1fr;
+    }
+    
+    .blood-title {
+        font-size: 2rem;
+    }
+    
+    .login-container {
+        padding: 30px;
+        margin: 20px;
+    }
+    
+    .nightmares-grid {
+        grid-template-columns: 1fr;
+    }
+}

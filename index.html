@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS HORROR - Infierno Digital</title>
+    <link rel="stylesheet" href="/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Creepster&family=Aldrich&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="blood-drips"></div>
+    <div id="floating-eyes"></div>
+    <div id="screaming-faces"></div>
+    <div id="shadow-creatures"></div>
+    <div id="particles-js"></div>
+    <div class="scanlines"></div>
+    <div class="film-grain"></div>
+    <div class="vignette"></div>
+    <div class="glitch-overlay"></div>
+    <div class="blood-splatter"></div>
+    <div class="shadow-entities"></div>
+    <div class="demonic-whispers"></div>
+    <div class="hell-gate"></div>
+
+    <div class="audio-container">
+        <audio id="main-ambient" loop>
+            <source src="https://assets.mixkit.co/sfx/preview/mixkit-horror-dream-585.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="radio-static" loop>
+            <source src="https://assets.mixkit.co/sfx/preview/mixkit-old-radio-static-570.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="ghost-whisper">
+            <source src="https://assets.mixkit.co/sfx/preview/mixkit-creepy-whisper-566.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="scream">
+            <source src="https://assets.mixkit.co/sfx/preview/mixkit-woman-scream-388.mp3" type="audio/mpeg">
+        </audio>
+        <audio id="heartbeat" loop>
+            <source src="https://assets.mixkit.co/sfx/preview/mixkit-fast-heartbeat-1161.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <div id="login-page" class="page active">
+        <div class="sacrificial-altar">
+            <div class="blood-river"></div>
+            <div class="floating-skulls">
+                <div class="skull s1">💀</div>
+                <div class="skull s2">✨</div>
+                <div class="skull s3">💀</div>
+            </div>
+            <div class="ritual-candles">
+                <div class="candle"></div>
+                <div class="candle"></div>
+                <div class="candle"></div>
+            </div>
+        </div>
+        
+        <div class="login-container">
+            <div class="demonic-title">
+                <div class="title-possession">
+                    <h1 class="blood-title" data-text="NEXUS HORROR">DONDE LOS GATOS SE LLEVAN TU ALMA</h1>
+                    <div class="title-blood">HORROR</div>
+                </div>
+                <div class="subtitle">OFREZCA SU ALMA PARA CONTINUAR</div>
+            </div>
+            
+            <div class="sacrificial-form">
+                <div class="form-section active" id="login-form">
+                    <div class="input-ritual">
+                        <label class="blood-label">NOMBRE DEL CONDENADO</label>
+                        <input type="text" class="blood-input" placeholder="ESCRIBA SU PERDICIÓN" id="alias">
+                        <div class="blood-drip"></div>
+                    </div>
+                    <button class="sacrifice-button" onclick="initiateDamnation()">
+                        <span class="btn-text">FIRMAR PACTO</span>
+                        <div class="blood-glow"></div>
+                        <div class="soul-spark"></div>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="ouija-board">
+                <div class="ouija-line">> EL VACÍO TE OBSERVA</div>
+                <div class="ouija-line">> LAS SOMBRAS SUSURRAN TU NOMBRE</div>
+                <div class="ouija-line">> NO HABRÁ REGRESO</div>
+                <div class="ouija-line blink">> ACEPTA TU DESTINO</div>
+            </div>
+        </div>
+        
+        <div class="tormented-souls">
+            <div class="soul soul1">👁</div>
+            <div class="soul soul2">😱</div>
+            <div class="soul soul3">👹</div>
+            <div class="soul soul4">🩸</div>
+            <div class="soul soul5">⚰</div>
+        </div>
+
+        <div class="warning-message">
+            <div class="warning-text">ADVERTENCIA: CONTENIDO EXTREMO</div>
+        </div>
+    </div>
+
+    <div id="main-page" class="page">
+        <header class="hell-header">
+            <div class="header-possession">
+                <h1 class="main-title" data-text="NEXUS HORROR">NEXUS HORROR</h1>
+                <div class="header-blood"></div>
+            </div>
+            
+            <nav class="sacrificial-nav">
+                <div class="nav-coven">
+                    <a href="#stories" class="nav-skull" data-section="stories">
+                        <div class="skull-icon">📖</div>
+                        <span class="skull-text">PESADILLAS</span>
+                        <div class="blood-pool"></div>
+                    </a>
+                    <a href="#game" class="nav-skull" data-section="game">
+                        <div class="skull-icon">🎮</div>
+                        <span class="skull-text">SUPLICIO</span>
+                        <div class="blood-pool"></div>
+                    </a>
+                    <a href="#ghosts" class="nav-skull" data-section="ghosts">
+                        <div class="skull-icon">👻</div>
+                        <span class="skull-text">DEMONIOS</span>
+                        <div class="blood-pool"></div>
+                    </a>
+                    <a href="#radio" class="nav-skull" data-section="radio">
+                        <div class="skull-icon">📻</div>
+                        <span class="skull-text">GRITO</span>
+                        <div class="blood-pool"></div>
+                    </a>
+                    <a href="#rituals" class="nav-skull" data-section="rituals">
+                        <div class="skull-icon">🔮</div>
+                        <span class="skull-text">RITUALES</span>
+                        <div class="blood-pool"></div>
+                    </a>
+                    <a href="#torture" class="nav-skull" data-section="torture">
+                        <div class="skull-icon">⚡</div>
+                        <span class="skull-text">TORMENTO</span>
+                        <div class="blood-pool"></div>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="fear-meter">
+                <div class="meter-label">NIVEL DE TERROR</div>
+                <div class="meter-bar">
+                    <div class="fear-level" id="fear-level"></div>
+                </div>
+                <div class="meter-reading" id="fear-percentage">0%</div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="damnation-section">
+                <div class="possession-message">
+                    <div class="message-blood">
+                        <h2 class="welcome-title">BIENVENIDO AL INFIERNO, <span id="user-alias" class="alias-possession">CONDENADO</span></h2>
+                    </div>
+                    <p class="welcome-subtitle">TU ALMA PERTENECE AL VACÍO</p>
+                </div>
+                <div class="heartbeat-animation"></div>
+            </section>
+
+            <section id="stories" class="content-section active">
+                <div class="section-header">
+                    <h2 class="section-title">CRÓNICAS DEL TERROR</h2>
+                    <div class="blood-underline"></div>
+                </div>
+                
+                <div class="nightmares-grid">
+                    <div class="nightmare-tomb">
+                        <div class="tomb-content">
+                            <h3 class="nightmare-title">LA CRIATURA DEL SÓTANO</h3>
+                            <div class="nightmare-preview">
+                                <p>ALGO SE ARRASTRA EN LA OSCURIDAD. ESCUCHA SUS SUSURROS...</p>
+                            </div>
+                            <button class="tomb-btn" onclick="triggerScream()">LEER Y ENLOQUECER</button>
+                        </div>
+                        <div class="tomb-glow"></div>
+                    </div>
+                    
+                    <div class="nightmare-tomb">
+                        <div class="tomb-content">
+                            <h3 class="nightmare-title">EL ROSTRO EN EL ESPEJO</h3>
+                            <div class="nightmare-preview">
+                                <p>TU REFLEJO TE SONRÍE CUANDO NO MIRAS. CUIDADO...</p>
+                            </div>
+                            <button class="tomb-btn" onclick="triggerScream()">LEER Y ENLOQUECER</button>
+                        </div>
+                        <div class="tomb-glow"></div>
+                    </div>
+
+                    <div class="nightmare-tomb">
+                        <div class="tomb-content">
+                            <h3 class="nightmare-title">LOS OJOS EN LA PARED</h3>
+                            <div class="nightmare-preview">
+                                <p>LAS PAREDES RESPIRAN Y TE OBSERVAN. NO ESTÁS SOLO...</p>
+                            </div>
+                            <button class="tomb-btn" onclick="triggerScream()">LEER Y ENLOQUECER</button>
+                        </div>
+                        <div class="tomb-glow"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="game" class="content-section">
+                <div class="torture-interface">
+                    <div class="torture-chamber">
+                        <div class="chamber-header">
+                            <span>CÁMARA DE TORMENTO ESPIRITUAL</span>
+                        </div>
+                        <div class="suffering-grid" id="suffering-grid"></div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="ghosts" class="content-section">
+                <div class="demons-gallery">
+                    <div class="demon-cage">
+                        <div class="demon-avatar">😈</div>
+                        <h3>AZAZEL</h3>
+                        <p>EL QUE CAMINA ENTRE SOMBRAS</p>
+                        <div class="demon-power">🔥 INVOCA EL MIEDO</div>
+                    </div>
+                    <div class="demon-cage">
+                        <div class="demon-avatar">👹</div>
+                        <h3>BELIAL</h3>
+                        <p>SEÑOR DE LA ANGUSTIA</p>
+                        <div class="demon-power">💀 CONSUME ALMAS</div>
+                    </div>
+                    <div class="demon-cage">
+                        <div class="demon-avatar">🦇</div>
+                        <h3>LILITH</h3>
+                        <p>REINA DE LA OSCURIDAD</p>
+                        <div class="demon-power">🌙 CONTROL MENTAL</div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="radio" class="content-section">
+                <div class="scream-radio">
+                    <div class="radio-from-hell">
+                        <div class="frequency-blood">
+                            <span>666.6 MHz</span>
+                        </div>
+                        <button class="scream-control" id="scream-toggle">
+                            <span>ENCENDER GRABACIONES DEL INFIERNO</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="rituals" class="content-section">
+                <div class="dark-rituals">
+                    <div class="ritual-circle">
+                        <h3>INVOCACIÓN DEL VACÍO</h3>
+                        <p>LLAMA A LO QUE NO DEBE SER LLAMADO</p>
+                        <button class="summon-btn" onclick="startSummoning()">INICIAR RITUAL</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="torture" class="content-section">
+                <div class="torture-devices">
+                    <div class="device-rack">
+                        <h3>SIMULADOR DE PESADILLAS</h3>
+                        <div class="fear-controls">
+                            <button class="fear-btn" onclick="increaseFear()">AUMENTAR TERROR</button>
+                            <button class="fear-btn" onclick="triggerHallucination()">ALUCINACIONES</button>
+                            <button class="fear-btn" onclick="triggerParanoia()">PARANOIA</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="hell-footer">
+            <div class="footer-blood">
+                <p>NEXUS HORROR © 2024 - TU ALMA NUNCA ESCAPARÁ</p>
+            </div>
+        </footer>
+
+        <div class="emergency-exit">
+            <button class="escape-btn" onclick="attemptEscape()">🔒 INTENTAR ESCAPAR</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
